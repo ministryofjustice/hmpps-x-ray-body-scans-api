@@ -15,19 +15,23 @@ dependencies {
   implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.6.0")
 
   // Monitoring
-  implementation("io.sentry:sentry-spring-boot-4:8.65.0")
+  implementation("io.sentry:sentry-spring-boot-4:8.65.1")
 
   // OpenAPI
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+  constraints {
+    // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
+    implementation("org.webjars:swagger-ui:5.34.1")
+  }
 
   // Subject Access Request (SAR)
-  testImplementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-test-support:2.10.0")
+  testImplementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-test-support:2.11.0")
 
   // Persistence
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
   implementation("com.fasterxml.uuid:java-uuid-generator:5.2.0")
   runtimeOnly("org.flywaydb:flyway-database-postgresql")
-  runtimeOnly("org.postgresql:postgresql:42.7.14")
+  runtimeOnly("org.postgresql:postgresql:42.7.15")
   implementation("org.springframework.boot:spring-boot-starter-flyway")
   implementation("com.h2database:h2") // Here in case you want to run locally using h2
   testImplementation("com.h2database:h2") // Tests use h2
