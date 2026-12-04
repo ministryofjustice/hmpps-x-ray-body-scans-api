@@ -15,17 +15,17 @@ dependencies {
   implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.6.0")
 
   // Monitoring
-  implementation("io.sentry:sentry-spring-boot-4:8.65.1")
+  implementation("io.sentry:sentry-spring-boot-4:8.66.0")
 
   // OpenAPI
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
   constraints {
     // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
-    implementation("org.webjars:swagger-ui:5.34.1")
+    implementation("org.webjars:swagger-ui:5.36.0")
   }
 
   // Subject Access Request (SAR)
-  testImplementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-test-support:2.11.0")
+  testImplementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-test-support:2.12.0")
 
   // Persistence
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
