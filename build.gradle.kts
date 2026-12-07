@@ -37,7 +37,7 @@ dependencies {
   testImplementation("com.h2database:h2") // Tests use h2
   testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
   testImplementation("org.testcontainers:localstack:1.21.4") // For SQS
-  testImplementation("org.awaitility:awaitility-kotlin:4.3.0")
+  testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
 
   testImplementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test:3.1.0")
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
