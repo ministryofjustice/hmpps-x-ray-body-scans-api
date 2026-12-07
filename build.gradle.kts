@@ -18,10 +18,10 @@ dependencies {
   implementation("io.sentry:sentry-spring-boot-4:8.66.0")
 
   // OpenAPI
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
   constraints {
     // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
-    implementation("org.webjars:swagger-ui:5.34.1")
+    implementation("org.webjars:swagger-ui:5.36.0")
   }
 
   // Subject Access Request (SAR)
@@ -37,7 +37,7 @@ dependencies {
   testImplementation("com.h2database:h2") // Tests use h2
   testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
   testImplementation("org.testcontainers:localstack:1.21.4") // For SQS
-  testImplementation("org.awaitility:awaitility-kotlin:4.3.0")
+  testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
 
   testImplementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test:3.1.0")
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
