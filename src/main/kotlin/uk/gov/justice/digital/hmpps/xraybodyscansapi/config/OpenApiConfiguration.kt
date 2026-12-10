@@ -10,6 +10,7 @@ import io.swagger.v3.oas.models.security.Scopes
 import io.swagger.v3.oas.models.security.SecurityRequirement
 import io.swagger.v3.oas.models.security.SecurityScheme
 import io.swagger.v3.oas.models.servers.Server
+import org.springdoc.core.customizers.OpenApiCustomizer
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.info.BuildProperties
 import org.springframework.context.annotation.Bean
@@ -26,10 +27,10 @@ class OpenApiConfiguration(
   fun customOpenAPI(): OpenAPI = OpenAPI()
     .servers(
       listOf(
-        Server().url("https://x-ray-body-scans-api-dev.hmpps.service.justice.gov.uk").description("Development"),
-        Server().url("https://x-ray-body-scans-api-preprod.hmpps.service.justice.gov.uk").description("Pre-Production"),
-        Server().url("https://x-ray-body-scans-api.hmpps.service.justice.gov.uk").description("Production"),
-        Server().url("http://localhost:8080").description("Local"),
+        Server().url("https://x-ray-body-scans-api-dev.hmpps.service.justice.gov.uk").description("dev"),
+        Server().url("https://x-ray-body-scans-api-preprod.hmpps.service.justice.gov.uk").description("preprod"),
+        Server().url("https://x-ray-body-scans-api.hmpps.service.justice.gov.uk").description("prod"),
+        Server().url("http://localhost:8080").description("local"),
       ),
     )
     .tags(
@@ -47,19 +48,19 @@ class OpenApiConfiguration(
           .scheme("bearer")
           .bearerFormat("JWT")
           .`in`(SecurityScheme.In.HEADER)
-          .name("Authorization"),
-      )
-        .addSecuritySchemes(
-          "hmpps-auth",
-          SecurityScheme()
-            .flows(getFlows())
-            .type(SecurityScheme.Type.OAUTH2)
-            .openIdConnectUrl("$oauthUrl/.well-known/openid-configuration"),
-        ),
+          .name("Authorization")
+          .description("An HMPPS Auth access token."),
+      ).addSecuritySchemes(
+        "hmpps-auth",
+        SecurityScheme()
+          .flows(getFlows())
+          .type(SecurityScheme.Type.OAUTH2)
+          .openIdConnectUrl("$oauthUrl/.well-known/openid-configuration"),
+      ),
     )
     .addSecurityItem(SecurityRequirement().addList("bearer-jwt", listOf("read", "write")))
 
-  fun getFlows(): OAuthFlows {
+  private fun getFlows(): OAuthFlows {
     val flows = OAuthFlows()
     val clientCredflow = OAuthFlow()
     clientCredflow.tokenUrl = "$oauthUrl/oauth/token"
@@ -73,11 +74,12 @@ class OpenApiConfiguration(
     authflow.scopes = scopes
     return flows.clientCredentials(clientCredflow).authorizationCode(authflow)
   }
-}
 
-private fun SecurityScheme.addBearerJwtRequirement(role: String): SecurityScheme = type(SecurityScheme.Type.HTTP)
-  .scheme("bearer")
-  .bearerFormat("JWT")
-  .`in`(SecurityScheme.In.HEADER)
-  .name("Authorization")
-  .description("A HMPPS Auth access token with the `$role` role.")
+  @Bean
+  fun openAPICustomiser(): OpenApiCustomizer = OpenApiCustomizer { openApi ->
+    openApi.paths
+      ?.values
+      ?.flatMap { it.readOperations() }
+      ?.forEach { it.addSecurityItem(SecurityRequirement().addList("bearer-jwt")) }
+  }
+}
