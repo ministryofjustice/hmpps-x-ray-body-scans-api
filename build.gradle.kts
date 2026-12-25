@@ -1,9 +1,9 @@
 @file:Suppress("UnstableApiUsage")
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
-  kotlin("plugin.spring") version "2.4.21"
-  kotlin("plugin.jpa") version "2.4.21"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
+  kotlin("plugin.spring") version "2.5.0"
+  kotlin("plugin.jpa") version "2.5.0"
 }
 
 dependencies {
@@ -12,7 +12,7 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-webclient")
 
   // AWS
-  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.6.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.7.0")
 
   // Monitoring
   implementation("io.sentry:sentry-spring-boot-4:8.69.0")
@@ -21,7 +21,7 @@ dependencies {
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
 
   // Subject Access Request (SAR)
-  testImplementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-test-support:2.12.2")
+  testImplementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-test-support:2.12.3")
 
   // Persistence
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -33,7 +33,7 @@ dependencies {
   testImplementation("com.h2database:h2") // Tests use h2
   testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
   testImplementation("org.testcontainers:localstack:1.21.4") // For SQS
-  testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
+  testImplementation("org.awaitility:awaitility-kotlin:4.4.1")
 
   testImplementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test:3.1.0")
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
